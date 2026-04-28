@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Van For Hire – Pretoria & Surrounds</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #C0201E;
+    --red-dark: #8B1514;
+    --yellow: #F5C400;
+    --black: #111111;
+    --white: #FFFFFF;
+    --gray: #F4F4F2;
+    --gray2: #E2E2DE;
+    --text: #1A1A1A;
+    --muted: #555;
+  }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--black);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--red);
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+  }
+
+  .hero-stripe {
+    background: var(--black);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hero-stripe a {
+    color: var(--yellow);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+  }
+
+  .hero-stripe span {
+    color: #aaa;
+    font-size: 13px;
+  }
+
+  .hero-main {
+    padding: 48px 24px 0;
+    max-width: 960px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: end;
+  }
+
+  @media (max-width: 640px) {
+    .hero-main { grid-template-columns: 1fr; padding: 32px 20px 0; }
+  }
+
+  .hero-text { padding-bottom: 48px; }
+
+  .badge {
+    display: inline-block;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 2px;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(42px, 8vw, 72px);
+    line-height: 0.95;
+    color: var(--white);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+
+  h1 span { color: var(--yellow); }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 18px;
+    margin: 16px 0 28px;
+    line-height: 1.5;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--yellow);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
+
+  .hero-img {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .hero-img img {
+    width: 100%;
+    max-width: 440px;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 -8px 32px rgba(0,0,0,0.4));
+  }
+
+  .van-placeholder {
+    width: 100%;
+    max-width: 440px;
+    height: 260px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* VAN SVG */
+  .van-svg { width: 340px; height: 200px; }
+
+  /* SERVICES */
+  .services {
+    background: var(--white);
+    padding: 56px 24px;
+  }
+
+  .section-inner { max-width: 960px; margin: 0 auto; }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 42px;
+    text-transform: uppercase;
+    color: var(--black);
+    letter-spacing: -0.5px;
+    margin-bottom: 40px;
+    line-height: 1;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+
+  .service-card {
+    background: var(--gray);
+    border: 1.5px solid var(--gray2);
+    border-radius: 8px;
+    padding: 28px 20px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .service-card:hover { border-color: var(--red); transform: translateY(-3px); }
+
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--red);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .service-icon svg { width: 24px; height: 24px; fill: var(--white); }
+
+  .service-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    color: var(--black);
+  }
+
+  .service-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* INCLUDED */
+  .included {
+    background: var(--black);
+    padding: 56px 24px;
+  }
+
+  .included h2 { color: var(--white); }
+  .included .section-label { color: var(--yellow); }
+
+  .included-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+  }
+
+  .included-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 20px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .check {
+    width: 28px;
+    height: 28px;
+    background: var(--yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .check svg { width: 14px; height: 14px; fill: var(--black); }
+
+  .included-item span {
+    color: var(--white);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  /* CONTACT */
+  .contact {
+    background: var(--red);
+    padding: 64px 24px;
+    text-align: center;
+  }
+
+  .contact .section-label { color: rgba(255,255,255,0.7); }
+  .contact h2 { color: var(--white); margin-bottom: 12px; }
+
+  .contact-sub {
+    color: rgba(255,255,255,0.8);
+    font-size: 16px;
+    margin-bottom: 40px;
+  }
+
+  .contact-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+  }
+
+  .contact-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 24px 32px;
+    min-width: 220px;
+    text-decoration: none;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+
+  .contact-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+
+  .contact-card-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .contact-card-val {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  /* FORM */
+  .form-section {
+    background: var(--white);
+    padding: 64px 24px;
+  }
+
+  .form-wrap {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .form-wrap h2 { text-align: center; margin-bottom: 8px; }
+  .form-wrap .section-label { text-align: center; }
+
+  .form-desc {
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 32px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } }
+
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+
+  label {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--black);
+  }
+
+  input, textarea, select {
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    padding: 12px 14px;
+    border: 1.5px solid var(--gray2);
+    border-radius: 6px;
+    outline: none;
+    width: 100%;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s;
+  }
+
+  input:focus, textarea:focus, select:focus { border-color: var(--red); }
+  textarea { min-height: 110px; resize: vertical; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border: none;
+    border-radius: 6px;
+    padding: 16px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    margin-top: 8px;
+  }
+
+  .submit-btn:hover { background: var(--red-dark); transform: translateY(-1px); }
+
+  .form-success {
+    display: none;
+    background: #eafaf1;
+    border: 1.5px solid #2ecc71;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    color: #1a7a40;
+    font-size: 16px;
+    font-weight: 500;
+    margin-top: 16px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #0a0a0a;
+    padding: 24px;
+    text-align: center;
+    color: #555;
+    font-size: 13px;
+  }
+
+  footer span { color: var(--yellow); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stripe">
+    <a href="tel:0728755587">📞 072 875 5587</a>
+    <span>Pretoria &amp; Surrounds</span>
+  </div>
+  <div class="hero-main">
+    <div class="hero-text">
+      <div class="badge">Affordable Rates</div>
+      <h1>Panel Van<br><span>For Hire</span></h1>
+      <p class="hero-sub">Moving, deliveries &amp; events — driver and fuel included. Available across Pretoria &amp; surrounds.</p>
+      <a href="https://wa.me/27728755587" class="cta-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp Us
+      </a>
+    </div>
+    <div class="hero-img">
+      <svg class="van-svg" viewBox="0 0 340 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Van body -->
+        <rect x="10" y="60" width="270" height="110" rx="10" fill="white" opacity="0.95"/>
+        <!-- Cab -->
+        <path d="M240 60 L280 60 Q310 60 320 90 L320 140 L240 140 Z" fill="white" opacity="0.9"/>
+        <!-- Windows cab -->
+        <path d="M250 68 L275 68 Q295 68 305 88 L305 110 L250 110 Z" fill="#B0D4F1" opacity="0.7"/>
+        <!-- Rear doors -->
+        <rect x="12" y="62" width="128" height="106" rx="6" fill="#E8E8E8" opacity="0.6"/>
+        <rect x="145" y="62" width="90" height="106" rx="4" fill="#F0F0F0" opacity="0.5"/>
+        <!-- Door handle lines -->
+        <line x1="76" y1="62" x2="76" y2="168" stroke="#ccc" stroke-width="1.5"/>
+        <!-- Red stripe -->
+        <rect x="10" y="128" width="310" height="20" fill="#C0201E" opacity="0.85"/>
+        <!-- Wheels -->
+        <circle cx="75" cy="175" r="22" fill="#222"/>
+        <circle cx="75" cy="175" r="14" fill="#555"/>
+        <circle cx="75" cy="175" r="7" fill="#888"/>
+        <circle cx="265" cy="175" r="22" fill="#222"/>
+        <circle cx="265" cy="175" r="14" fill="#555"/>
+        <circle cx="265" cy="175" r="7" fill="#888"/>
+        <!-- Box inside van suggestion -->
+        <rect x="20" y="75" width="35" height="45" rx="3" fill="#F5C400" opacity="0.7"/>
+        <rect x="62" y="85" width="30" height="35" rx="3" fill="#F5C400" opacity="0.5"/>
+        <rect x="98" y="80" width="38" height="40" rx="3" fill="#e0b040" opacity="0.5"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <div class="section-inner">
+    <p class="section-label">What we do</p>
+    <h2>Our Services</h2>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        </div>
+        <h3>House Moves</h3>
+        <p>Full house or apartment moves handled with care. We load, transport, and unload your belongings safely.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zm-.5 1.5l1.96 2.5H17V9.5h2.5zM6 18c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm13.5-1c0 .55-.45 1-1 1s-1-.45-1-1 .45-1 1-1 1 .45 1 1z"/></svg>
+        </div>
+        <h3>Furniture Delivery</h3>
+        <p>New furniture or second-hand finds — we'll collect and deliver to your door anywhere in Pretoria.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+        </div>
+        <h3>Airport Transfers</h3>
+        <p>Reliable airport pick-up and drop-off. On time, every time — no stress on travel days.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+        </div>
+        <h3>Events &amp; Crew</h3>
+        <p>Equipment transport for events, markets, and functions. We make logistics easy on your big day.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM7 7h2v2H7zm0 4h2v2H7zm0 4h2v2H7zm10 2h-7v-2h7zm0-4h-7v-2h7zm0-4h-7V7h7z"/></svg>
+        </div>
+        <h3>Building Materials</h3>
+        <p>Tiles, bricks, hardware, and more — we haul heavy loads so you don't have to rent a truck.</p>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.07-.44.18-.87.18-1.3C18 2.57 15.86.5 13.5.5c-1.48 0-2.74.81-3.5 2-0.76-1.19-2.02-2-3.5-2C4.14.5 2 2.57 2 4.7c0 .43.11.86.18 1.3H0v2h2l2 13h16l2-13h2V6zm-6.5-3.5c1.2 0 2 .89 2 2.2 0 .43-.08.84-.18 1.3H12V4.7c0-1.31.8-2.2 1.5-2.2zM8.5 2.5C9.2 2.5 10 3.39 10 4.7V6H8.18C8.08 5.54 8 5.13 8 4.7c0-1.31.8-2.2.5-2.2z"/></svg>
+        </div>
+        <h3>General Deliveries</h3>
+        <p>Parcels, stock, appliances — any delivery big or small in and around Pretoria.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INCLUDED -->
+<section class="included">
+  <div class="section-inner">
+    <p class="section-label">No hidden costs</p>
+    <h2>Everything Included</h2>
+    <div class="included-grid">
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <span>Professional Driver</span>
+      </div>
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <span>Fuel Costs</span>
+      </div>
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <span>Affordable Rates</span>
+      </div>
+      <div class="included-item">
+        <div class="check"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg></div>
+        <span>Pretoria &amp; Surrounds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="section-inner">
+    <p class="section-label">Get in touch</p>
+    <h2>Ready to Book?</h2>
+    <p class="contact-sub">Call or WhatsApp us — we respond fast.</p>
+    <div class="contact-options">
+      <a href="tel:0728755587" class="contact-card">
+        <div class="contact-card-label">📞 Call Us</div>
+        <div class="contact-card-val">072 875 5587</div>
+      </a>
+      <a href="https://wa.me/27728755587" class="contact-card">
+        <div class="contact-card-label">💬 WhatsApp</div>
+        <div class="contact-card-val">072 875 5587</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE FORM -->
+<section class="form-section">
+  <div class="form-wrap">
+    <p class="section-label" style="text-align:center;">Quick Quote</p>
+    <h2>Send Us a Message</h2>
+    <p class="form-desc">Fill in the form and we'll get back to you with a quote shortly.</p>
+
+    <form id="quoteForm">
+      <div class="form-row">
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" placeholder="John Smith" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" placeholder="071 000 0000" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="service">Service Needed</label>
+        <select id="service">
+          <option value="">Select a service…</option>
+          <option>House Move</option>
+          <option>Furniture Delivery</option>
+          <option>Airport Transfer</option>
+          <option>Building Materials</option>
+          <option>Event Transport</option>
+          <option>General Delivery</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="message">Details</label>
+        <textarea id="message" placeholder="Tell us where you're moving from, where to, and any important details…"></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">Send Message</button>
+      <div class="form-success" id="successMsg">✅ Message sent! We'll be in touch shortly.</div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 <span>Panel Van For Hire</span> · Pretoria &amp; Surrounds · <a href="tel:0728755587" style="color:#F5C400;text-decoration:none;">072 875 5587</a></p>
+</footer>
+
+<script>
+  document.getElementById('quoteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const service = document.getElementById('service').value;
+    const message = document.getElementById('message').value.trim();
+
+    const text = encodeURIComponent(
+      `Hi! I'd like a quote.\n\nName: ${name}\nPhone: ${phone}\nService: ${service || 'Not specified'}\nDetails: ${message}`
+    );
+
+    window.open(`https://wa.me/27728755587?text=${text}`, '_blank');
+
+    document.getElementById('successMsg').style.display = 'block';
+    this.reset();
+    setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 5000);
+  });
+</script>
+
+</body>
+</html>
